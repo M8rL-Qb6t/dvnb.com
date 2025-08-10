@@ -1,0 +1,3052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SecureVPN - Enterprise-grade VPN solution with military-grade encryption, global server network, and 24/7 support.">
+    <meta name="keywords" content="VPN, cybersecurity, privacy, encryption, secure browsing, business VPN">
+    <meta name="author" content="SecureVPN Technologies">
+    <title>SecureVPN | Enterprise-Grade Cybersecurity Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2c5282;
+            --secondary: #2b6cb0;
+            --accent: #3182ce;
+            --dark: #1a202c;
+            --light: #f7fafc;
+            --success: #38a169;
+            --warning: #dd6b20;
+            --danger: #e53e3e;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            min-width: 320px;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(203, 213, 224, 0.3);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: var(--accent);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: rgba(49, 130, 206, 0.1);
+            color: var(--accent);
+            font-size: 24px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn {
+            transition: all 0.3s ease;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+        }
+        
+        .testimonial-card {
+            border-left: 4px solid var(--accent);
+        }
+        
+        .pricing-card {
+            transition: all 0.3s ease;
+        }
+        
+        .pricing-card.popular {
+            border: 2px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 1.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transform: translateY(-50%) rotate(30deg) translateX(30%);
+            transform-origin: bottom left;
+        }
+        
+        /* Admin Panel Styles */
+        #adminPanel {
+            display: none;
+            min-height: 100vh;
+            width: 100%;
+            flex-direction: row;
+        }
+        
+        #adminPanel .sidebar {
+            width: 280px;
+            background: var(--primary);
+            color: #cbd5e1;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1.5rem;
+            gap: 2rem;
+            align-items: center;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        #adminPanel .sidebar .logo {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 2rem;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        #adminPanel .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            width: 100%;
+        }
+        
+        #adminPanel .nav-links button {
+            background: none;
+            border: none;
+            color: #cbd5e1;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.75rem 1.25rem;
+            text-align: left;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        #adminPanel .nav-links button i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        #adminPanel .nav-links button.active,
+        #adminPanel .nav-links button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        #adminPanel .main {
+            flex-grow: 1;
+            padding: 2.5rem 3rem;
+            overflow-y: auto;
+            background: #f8fafc;
+        }
+        
+        #adminPanel header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        #adminPanel .header-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        #adminPanel .header-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        #adminPanel .btn-action {
+            background: var(--primary);
+            border: none;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        #adminPanel .btn-action:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+        
+        #adminPanel .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        #adminPanel .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+        
+        #adminPanel .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        #adminPanel .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        #adminPanel .stat-label {
+            font-weight: 500;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        #adminPanel .stat-change {
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        #adminPanel .stat-change.positive {
+            color: var(--success);
+        }
+        
+        #adminPanel .stat-change.negative {
+            color: var(--danger);
+        }
+        
+        #adminPanel .table-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            overflow-x: auto;
+            border: 1px solid #e2e8f0;
+        }
+        
+        #adminPanel .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        #adminPanel .search-bar {
+            position: relative;
+        }
+        
+        #adminPanel .search-bar input {
+            padding: 0.6rem 1rem 0.6rem 2.5rem;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            width: 240px;
+            transition: all 0.3s ease;
+        }
+        
+        #adminPanel .search-bar input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.2);
+        }
+        
+        #adminPanel .search-bar i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+        }
+        
+        #adminPanel .pagination {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        #adminPanel .pagination button {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+        
+        #adminPanel .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        #adminPanel .pagination button:hover:not(:disabled) {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        #adminPanel .pagination-info {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin: 0 0.5rem;
+        }
+        
+        #adminPanel table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+            font-size: 0.9rem;
+        }
+        
+        #adminPanel thead {
+            background: var(--primary);
+            color: white;
+        }
+        
+        #adminPanel th, #adminPanel td {
+            padding: 1rem 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        #adminPanel thead th {
+            font-weight: 500;
+        }
+        
+        #adminPanel thead th.sortable {
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+            padding-right: 1.5rem;
+        }
+        
+        #adminPanel thead th.sortable::after {
+            content: '↕';
+            position: absolute;
+            right: 0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.8rem;
+            opacity: 0.5;
+        }
+        
+        #adminPanel thead th.sortable.asc::after {
+            content: '↑';
+            opacity: 1;
+        }
+        
+        #adminPanel thead th.sortable.desc::after {
+            content: '↓';
+            opacity: 1;
+        }
+        
+        #adminPanel tbody tr:hover {
+            background-color: rgba(49, 130, 206, 0.05);
+        }
+        
+        #adminPanel .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 9999px;
+            user-select: none;
+        }
+        
+        #adminPanel .status-badge i {
+            margin-right: 0.25rem;
+            font-size: 0.6rem;
+        }
+        
+        #adminPanel .status-active {
+            background-color: rgba(56, 161, 105, 0.1);
+            color: var(--success);
+        }
+        
+        #adminPanel .status-expired {
+            background-color: rgba(221, 107, 32, 0.1);
+            color: var(--warning);
+        }
+        
+        #adminPanel .status-banned {
+            background-color: rgba(229, 62, 62, 0.1);
+            color: var(--danger);
+        }
+        
+        #adminPanel .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        #adminPanel .btn-table {
+            border: none;
+            padding: 0.35rem 0.7rem;
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        #adminPanel .btn-table i {
+            font-size: 0.7rem;
+        }
+        
+        #adminPanel .btn-delete, #adminPanel .btn-unban {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        #adminPanel .btn-delete:hover, #adminPanel .btn-unban:hover {
+            background-color: #c53030;
+        }
+        
+        #adminPanel .btn-edit {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        #adminPanel .btn-edit:hover {
+            background-color: var(--primary-light);
+        }
+        
+        #adminPanel .password-field {
+            position: relative;
+        }
+        
+        #adminPanel .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.8rem;
+            color: var(--accent);
+        }
+        
+        #adminPanel .password-toggle:hover {
+            color: var(--primary);
+        }
+        
+        #adminPanel .form-wrapper {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+        
+        #adminPanel .form-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        #adminPanel .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        #adminPanel .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+        
+        #adminPanel .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        #adminPanel .form-control:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.2);
+            outline: none;
+        }
+        
+        #adminPanel .form-control.is-invalid {
+            border-color: var(--danger);
+        }
+        
+        #adminPanel .form-control.is-invalid:focus {
+            box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.2);
+        }
+        
+        #adminPanel .invalid-feedback {
+            color: var(--danger);
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        
+        #adminPanel .form-control.is-invalid ~ .invalid-feedback {
+            display: block;
+        }
+        
+        #adminPanel .form-help {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+        
+        #adminPanel .password-strength {
+            height: 4px;
+            border-radius: 2px;
+            margin-top: 0.5rem;
+            transition: all 0.3s ease;
+            background: #e2e8f0;
+        }
+        
+        #adminPanel .strength-weak {
+            background-color: var(--danger);
+            width: 25%;
+        }
+        
+        #adminPanel .strength-medium {
+            background-color: var(--warning);
+            width: 50%;
+        }
+        
+        #adminPanel .strength-good {
+            background-color: #4299e1;
+            width: 75%;
+        }
+        
+        #adminPanel .strength-strong {
+            background-color: var(--success);
+            width: 100%;
+        }
+        
+        #adminPanel .btn-submit {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0.9rem 1rem;
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+        
+        #adminPanel .btn-submit:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+        
+        #adminPanel .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        #adminPanel .form-message {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        #adminPanel .form-error {
+            background-color: rgba(229, 62, 62, 0.1);
+            color: var(--danger);
+        }
+        
+        #adminPanel .form-success {
+            background-color: rgba(56, 161, 105, 0.1);
+            color: var(--success);
+        }
+        
+        #adminPanel .loading::after {
+            content: '';
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        #adminPanel .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 10000;
+            opacity: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        #adminPanel .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        #adminPanel .toast.success {
+            background: var(--success);
+        }
+        
+        #adminPanel .toast.error {
+            background: var(--danger);
+        }
+        
+        #adminPanel .toast.warning {
+            background: var(--warning);
+        }
+        
+        #adminPanel .toast i {
+            font-size: 1.1rem;
+        }
+        
+        #adminPanel .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            backdrop-filter: blur(2px);
+        }
+        
+        #adminPanel .modal-overlay.active {
+            display: flex;
+        }
+        
+        #adminPanel .modal {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+        
+        #adminPanel .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        #adminPanel .modal-text {
+            margin-bottom: 2rem;
+            color: #4a5568;
+            line-height: 1.5;
+        }
+        
+        #adminPanel .modal-text strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        #adminPanel .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        #adminPanel .modal-btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        #adminPanel .modal-btn-cancel {
+            background: #e2e8f0;
+            color: var(--primary);
+            border: 1px solid #cbd5e1;
+        }
+        
+        #adminPanel .modal-btn-cancel:hover {
+            background: #cbd5e1;
+        }
+        
+        #adminPanel .modal-btn-confirm {
+            background: var(--danger);
+            color: white;
+            border: 1px solid var(--danger);
+        }
+        
+        #adminPanel .modal-btn-confirm:hover {
+            background: #c53030;
+        }
+        
+        #adminPanel .edit-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        #adminPanel .edit-form label {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        #adminPanel .edit-form input, #adminPanel .edit-form select {
+            padding: 0.6rem;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            width: 100%;
+        }
+        
+        #adminPanel .edit-form input:focus, #adminPanel .edit-form select:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.2);
+        }
+        
+        #adminPanel .edit-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        #adminPanel .edit-btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        #adminPanel .edit-btn-save {
+            background: var(--primary);
+            color: white;
+            border: 1px solid var(--primary);
+        }
+        
+        #adminPanel .edit-btn-save:hover {
+            background: var(--primary-light);
+        }
+        
+        #adminPanel .edit-btn-cancel {
+            background: #e2e8f0;
+            color: var(--primary);
+            border: 1px solid #cbd5e1;
+        }
+        
+        #adminPanel .edit-btn-cancel:hover {
+            background: #cbd5e1;
+        }
+        
+        #adminPanel[data-theme="dark"] {
+            background: #121826;
+            color: #e2e8f0;
+        }
+        
+        #adminPanel[data-theme="dark"] .sidebar {
+            background: #1a2035;
+            color: #cbd5e1;
+            border-right: 1px solid #2d3748;
+        }
+        
+        #adminPanel[data-theme="dark"] .main {
+            background: #1a202c;
+        }
+        
+        #adminPanel[data-theme="dark"] .header-title {
+            color: #e2e8f0;
+        }
+        
+        #adminPanel[data-theme="dark"] .stat-card {
+            background: #2d3748;
+            border-color: #4a5568;
+        }
+        
+        #adminPanel[data-theme="dark"] .stat-number {
+            color: #e2e8f0;
+        }
+        
+        #adminPanel[data-theme="dark"] .stat-label {
+            color: #a0aec0;
+        }
+        
+        #adminPanel[data-theme="dark"] .table-container {
+            background: #2d3748;
+            border-color: #4a5568;
+        }
+        
+        #adminPanel[data-theme="dark"] table thead {
+            background: #1a365d;
+        }
+        
+        #adminPanel[data-theme="dark"] tbody tr:hover {
+            background-color: rgba(49, 130, 206, 0.1);
+        }
+        
+        #adminPanel[data-theme="dark"] .form-wrapper {
+            background: #2d3748;
+            border-color: #4a5568;
+        }
+        
+        #adminPanel[data-theme="dark"] .form-title {
+            color: #e2e8f0;
+        }
+        
+        #adminPanel[data-theme="dark"] .form-label {
+            color: #e2e8f0;
+        }
+        
+        #adminPanel[data-theme="dark"] .form-control {
+            background: #1a202c;
+            border-color: #4a5568;
+            color: #e2e8f0;
+        }
+        
+        #adminPanel[data-theme="dark"] .form-control:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.3);
+        }
+        
+        #adminPanel[data-theme="dark"] .form-help {
+            color: #a0aec0;
+        }
+        
+        #adminPanel[data-theme="dark"] .password-strength {
+            background: #4a5568;
+        }
+        
+        #adminPanel[data-theme="dark"] .modal {
+            background: #2d3748;
+            border-color: #4a5568;
+        }
+        
+        #adminPanel[data-theme="dark"] .modal-title {
+            color: #e2e8f0;
+        }
+        
+        #adminPanel[data-theme="dark"] .modal-text {
+            color: #cbd5e1;
+        }
+        
+        #adminPanel[data-theme="dark"] .modal-text strong {
+            color: #e2e8f0;
+        }
+        
+        #adminPanel[data-theme="dark"] .modal-btn-cancel {
+            background: #4a5568;
+            color: #e2e8f0;
+            border-color: #4a5568;
+        }
+        
+        #adminPanel[data-theme="dark"] .modal-btn-cancel:hover {
+            background: #718096;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            #adminPanel .main {
+                padding: 1.5rem 2rem;
+            }
+            
+            #adminPanel .sidebar {
+                width: 240px;
+                padding: 1.5rem 1rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            #adminPanel {
+                flex-direction: column;
+            }
+            
+            #adminPanel .sidebar {
+                width: 100%;
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 1rem;
+                gap: 1rem;
+                position: fixed;
+                bottom: 0;
+                z-index: 1000;
+                height: 60px;
+                align-items: center;
+            }
+            
+            #adminPanel .sidebar .logo {
+                width: 40px;
+                height: 40px;
+                margin-bottom: 0;
+            }
+            
+            #adminPanel .nav-links {
+                flex-direction: row;
+                gap: 0.5rem;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding-bottom: 0.5rem;
+                justify-content: flex-start;
+            }
+            
+            #adminPanel .nav-links button {
+                padding: 0.5rem;
+                font-size: 0.8rem;
+                white-space: nowrap;
+            }
+            
+            #adminPanel .main {
+                padding: 1.5rem;
+                margin-bottom: 60px;
+            }
+            
+            #adminPanel .header-actions {
+                flex-direction: row;
+                gap: 0.75rem;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+            
+            #adminPanel .btn-action {
+                width: auto;
+            }
+            
+            #adminPanel .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            #adminPanel .search-bar input {
+                width: 180px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            #adminPanel .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            #adminPanel .form-wrapper {
+                padding: 1.5rem;
+            }
+            
+            #adminPanel .modal-actions {
+                flex-direction: column;
+            }
+            
+            #adminPanel .modal-btn {
+                width: 100%;
+            }
+            
+            #adminPanel .header-title {
+                font-size: 1.2rem;
+            }
+            
+            #adminPanel .header-actions {
+                gap: 0.5rem;
+            }
+            
+            #adminPanel .btn-action {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.8rem;
+            }
+            
+            #adminPanel .search-bar input {
+                width: 150px;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            #adminPanel .nav-links button {
+                padding: 0.4rem;
+                font-size: 0.75rem;
+            }
+            
+            #adminPanel .btn-action {
+                padding: 0.4rem 0.6rem;
+                font-size: 0.75rem;
+            }
+            
+            #adminPanel .search-bar input {
+                width: 120px;
+                font-size: 0.8rem;
+            }
+            
+            #adminPanel .stat-card {
+                padding: 1rem;
+            }
+            
+            #adminPanel .stat-number {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Sticky CTA -->
+    <div class="sticky-cta fixed bottom-6 right-6 z-50">
+        <a href="#pricing" class="btn btn-primary shadow-lg py-3 px-6 rounded-full" aria-label="Get started with SecureVPN">
+            <i class="fas fa-shield-alt mr-2"></i> Get Protected
+        </a>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+        <div class="bg-white rounded-xl shadow-2xl max-w-md w-full mx-4 p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 id="loginModalTitle" class="text-2xl font-bold text-gray-800">Admin Portal Login</h2>
+                <button id="closeModal" class="text-gray-500 hover:text-gray-700" aria-label="Close modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="loginForm" novalidate>
+                <div id="formMessage" class="form-message hidden mb-4" role="alert"></div>
+                <div class="mb-4">
+                    <label for="username" class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+                    <input type="text" id="username" name="username" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter your username" required>
+                </div>
+                <div class="mb-6">
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <div class="relative">
+                        <input type="password" id="password" name="password" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter your password" required>
+                        <button type="button" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700" id="toggleLoginPassword" aria-label="Toggle password visibility">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-full py-3 rounded-lg font-medium">
+                    <i class="fas fa-sign-in-alt mr-2"></i> Login
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Website Content -->
+    <div id="mainContent">
+        <!-- Header -->
+        <header class="bg-white shadow-md sticky top-0 z-40">
+            <div class="container mx-auto px-6 py-4">
+                <div class="flex justify-between items-center">
+                    <a href="#home" class="flex items-center" aria-label="SecureVPN Home">
+                        <img src="https://i.postimg.cc/k5V6hHks/Shielded-Network-Logo-Design.png" alt="SecureVPN Logo" class="h-12 w-auto">
+                        <span class="ml-3 text-xl font-bold text-gray-800">SecureVPN</span>
+                    </a>
+                    <nav class="hidden md:flex items-center space-x-8">
+                        <a href="#home" class="nav-link text-gray-700 hover:text-blue-600 transition">Home</a>
+                        <a href="#features" class="nav-link text-gray-700 hover:text-blue-600 transition">Features</a>
+                        <a href="#pricing" class="nav-link text-gray-700 hover:text-blue-600 transition">Pricing</a>
+                        <a href="#testimonials" class="nav-link text-gray-700 hover:text-blue-600 transition">Testimonials</a>
+                        <a href="#faq" class="nav-link text-gray-700 hover:text-blue-600 transition">FAQ</a>
+                        <button id="openModal" class="btn btn-outline px-6 py-2 rounded-full ml-4" aria-label="Admin login">
+                            Admin Login
+                        </button>
+                    </nav>
+                    <button class="md:hidden text-gray-700 focus:outline-none" id="mobileMenuButton" aria-label="Open mobile menu">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div class="md:hidden hidden bg-white py-4 px-6 shadow-lg" id="mobileMenu">
+                <div class="flex flex-col space-y-4">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 transition">Home</a>
+                    <a href="#features" class="text-gray-700 hover:text-blue-600 transition">Features</a>
+                    <a href="#pricing" class="text-gray-700 hover:text-blue-600 transition">Pricing</a>
+                    <a href="#testimonials" class="text-gray-700 hover:text-blue-600 transition">Testimonials</a>
+                    <a href="#faq" class="text-gray-700 hover:text-blue-600 transition">FAQ</a>
+                    <button id="openModalMobile" class="btn btn-outline w-full py-2 rounded-lg mt-2" aria-label="Admin login">
+                        Admin Login
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="home" class="gradient-bg text-white py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-12 md:mb-0">
+                        <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">
+                            Enterprise-Grade <span class="gradient-text">Cybersecurity</span> Solutions
+                        </h1>
+                        <p class="text-xl md:text-2xl mb-8 text-blue-100">
+                            Military-grade encryption, global server network, and 24/7 threat protection for your digital assets.
+                        </p>
+                        <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                            <a href="#pricing" class="btn btn-primary py-3 px-8 rounded-lg text-lg font-medium">
+                                Get Started
+                            </a>
+                            <a href="#features" class="btn btn-secondary py-3 px-8 rounded-lg text-lg font-medium">
+                                Learn More
+                            </a>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 flex justify-center">
+                        <img src="https://i.postimg.cc/k5V6hHks/Shielded-Network-Logo-Design.png" alt="SecureVPN App Interface" class="rounded-xl shadow-2xl max-w-md w-full">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Indicators -->
+        <section class="bg-gray-50 py-12">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16">
+                    <div class="flex items-center">
+                        <i class="fas fa-shield-alt text-3xl text-blue-600 mr-3"></i>
+                        <span class="text-gray-700 font-medium">No-Logs Policy</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-globe text-3xl text-blue-600 mr-3"></i>
+                        <span class="text-gray-700 font-medium">100+ Countries</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-lock text-3xl text-blue-600 mr-3"></i>
+                        <span class="text-gray-700 font-medium">AES-256 Encryption</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-headset text-3xl text-blue-600 mr-3"></i>
+                        <span class="text-gray-700 font-medium">24/7 Support</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="section-title text-3xl font-bold text-gray-800 inline-block">Why Choose SecureVPN</h2>
+                    <p class="mt-6 text-lg text-gray-600 max-w-3xl mx-auto">
+                        Our enterprise-grade VPN solution provides unmatched security, performance, and reliability for businesses and individuals.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card-hover bg-gray-50 p-8 rounded-xl">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Privacy Protection</h3>
+                        <p class="text-gray-600">
+                            Strict no-logs policy ensures your online activities remain private and untracked by third parties.
+                        </p>
+                    </div>
+                    <div class="card-hover bg-gray-50 p-8 rounded-xl">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Ultra-Fast Speeds</h3>
+                        <p class="text-gray-600">
+                            Optimized servers with unlimited bandwidth for seamless streaming, gaming, and browsing.
+                        </p>
+                    </div>
+                    <div class="card-hover bg-gray-50 p-8 rounded-xl">
+                        <div class="feature-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Global Network</h3>
+                        <p class="text-gray-600">
+                            Access content from anywhere with our strategically located servers in 50+ countries.
+                        </p>
+                    </div>
+                    <div class="card-hover bg-gray-50 p-8 rounded-xl">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Multi-Device</h3>
+                        <p class="text-gray-600">
+                            Protect all your devices with a single account - Windows, Mac, iOS, Android, and more.
+                        </p>
+                    </div>
+                    <div class="card-hover bg-gray-50 p-8 rounded-xl">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-virus"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Advanced Security</h3>
+                        <p class="text-gray-600">
+                            Military-grade encryption and automatic kill switch protect against data leaks.
+                        </p>
+                    </div>
+                    <div class="card-hover bg-gray-50 p-8 rounded-xl">
+                        <div class="feature-icon">
+                            <i class="fas fa-life-ring"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Premium Support</h3>
+                        <p class="text-gray-600">
+                            Dedicated 24/7 customer support with average response time under 30 minutes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="py-16 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <div class="text-4xl font-bold text-blue-600 mb-2">10M+</div>
+                        <div class="text-gray-600">Protected Users</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <div class="text-4xl font-bold text-blue-600 mb-2">99.9%</div>
+                        <div class="text-gray-600">Uptime Guarantee</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <div class="text-4xl font-bold text-blue-600 mb-2">50+</div>
+                        <div class="text-gray-600">Countries</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <div class="text-4xl font-bold text-blue-600 mb-2">24/7</div>
+                        <div class="text-gray-600">Support</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="section-title text-3xl font-bold text-gray-800 inline-block">Flexible Pricing Plans</h2>
+                    <p class="mt-6 text-lg text-gray-600 max-w-3xl mx-auto">
+                        Choose the plan that fits your needs. All plans come with our 30-day money-back guarantee.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Basic Plan -->
+                    <div class="pricing-card bg-gray-50 p-8 rounded-xl">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Basic</h3>
+                        <div class="text-4xl font-bold text-blue-600 mb-4">$3.99<span class="text-lg text-gray-500">/week</span></div>
+                        <ul class="space-y-3 mb-6 text-gray-600">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i> 7-Day Access
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i> 50+ Locations
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i> Unlimited Bandwidth
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i> AES-256 Encryption
+                            </li>
+                        </ul>
+                        <a href="https://t.me/DVNB_Official" class="btn btn-outline w-full py-3 rounded-lg" target="_blank" rel="noopener noreferrer">
+                            Get Started
+                        </a>
+                    </div>
+                    
+                    <!-- Standard Plan -->
+                    <div class="pricing-card bg-gray-50 p-8 rounded-xl">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Standard</h3>
+                        <div class="text-4xl font-bold text-blue-600 mb-4">$12.00<span class="text-lg text-gray-500">/month</span></div>
+                        <ul class="space-y-3 mb-6 text-gray-600">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i> 1-Month Access
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i> 50+ Locations
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i> Unlimited Bandwidth
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i> AES-256 Encryption
+                            </li>
+                        </ul>
+                        <a href="https://t.me/DVNB_Official" class="btn btn-outline w-full py-3 rounded-lg" target="_blank" rel="noopener noreferrer">
+                            Get Started
+                        </a>
+                    </div>
+                    
+                    <!-- Professional Plan (Popular) -->
+                    <div class="pricing-card popular bg-gray-50 p-8 rounded-xl relative">
+                        <div class="popular-badge">Most Popular</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Professional</h3>
+                        <div class="text-4xl font-bold text-blue-600 mb-4">$31.99<span class="text-lg text-gray-500">/3 months</span></div>
+                        <ul class="space-y-3 mb-6 text-gray-600">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i> 3-Month Access
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i> 50+ Locations
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i> Unlimited Bandwidth
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i> AES-256 Encryption
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i> Priority Support
+                            </li>
+                        </ul>
+                        <a href="https://t.me/DVNB_Official" class="btn btn-primary w-full py-3 rounded-lg" target="_blank" rel="noopener noreferrer">
+                            Get Started
+                        </a>
+                    </div>
+                    
+                    <!-- Enterprise Plan -->
+                    <div class="pricing-card bg-gray-50 p-8 rounded-xl">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Enterprise</h3>
+                        <div class="text-4xl font-bold text-blue-600 mb-4">$59.99<span class="text-lg text-gray-500">/year</span></div>
+                        <ul class="space-y-3 mb-6 text-gray-600">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i> 1-Year Access
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i> 50+ Locations
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i> Unlimited Bandwidth
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i> AES-256 Encryption
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i> 24/7 Priority Support
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i> Dedicated IP Option
+                            </li>
+                        </ul>
+                        <a href="https://t.me/DVNB_Official" class="btn btn-primary w-full py-3 rounded-lg" target="_blank" rel="noopener noreferrer">
+                            Get Started
+                        </a>
+                    </div>
+                </div>
+                <div class="mt-12 text-center text-gray-500">
+                    <p>All plans come with our 30-day money-back guarantee. Need a custom solution? <a href="#contact" class="text-blue-600 hover:underline">Contact our sales team</a>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="section-title text-3xl font-bold text-gray-800 inline-block">Trusted by Businesses Worldwide</h2>
+                    <p class="mt-6 text-lg text-gray-600 max-w-3xl mx-auto">
+                        Don't just take our word for it. Here's what our customers say about SecureVPN.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="testimonial-card bg-white p-8 rounded-xl">
+                        <div class="flex items-center mb-4">
+                            <div class="text-yellow-400 mr-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-6">
+                            "SecureVPN has been instrumental in protecting our remote workforce. The enterprise features and dedicated support have exceeded our expectations."
+                        </p>
+                        <div class="flex items-center">
+                            <div class="bg-blue-100 text-blue-600 rounded-full w-12 h-12 flex items-center justify-center mr-4">
+                                <span class="font-bold">JD</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Jane Doe</h4>
+                                <p class="text-gray-500 text-sm">CTO, TechCorp</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card bg-white p-8 rounded-xl">
+                        <div class="flex items-center mb-4">
+                            <div class="text-yellow-400 mr-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-6">
+                            "The global server network and consistent speeds have allowed our international team to collaborate seamlessly while maintaining security."
+                        </p>
+                        <div class="flex items-center">
+                            <div class="bg-blue-100 text-blue-600 rounded-full w-12 h-12 flex items-center justify-center mr-4">
+                                <span class="font-bold">MS</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Michael Smith</h4>
+                                <p class="text-gray-500 text-sm">IT Director, Global Inc</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card bg-white p-8 rounded-xl">
+                        <div class="flex items-center mb-4">
+                            <div class="text-yellow-400 mr-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-6">
+                            "As a financial institution, security is paramount. SecureVPN's military-grade encryption gives us peace of mind for our sensitive data transfers."
+                        </p>
+                        <div class="flex items-center">
+                            <div class="bg-blue-100 text-blue-600 rounded-full w-12 h-12 flex items-center justify-center mr-4">
+                                <span class="font-bold">SR</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Sarah Rodriguez</h4>
+                                <p class="text-gray-500 text-sm">Security Lead, FinSecure</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="section-title text-3xl font-bold text-gray-800 inline-block">Frequently Asked Questions</h2>
+                    <p class="mt-6 text-lg text-gray-600 max-w-3xl mx-auto">
+                        Have questions? We've got answers. If you can't find what you're looking for, our support team is always ready to help.
+                    </p>
+                </div>
+                <div class="max-w-3xl mx-auto">
+                    <div class="space-y-6">
+                        <div class="border-b border-gray-200 pb-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">What is a VPN and why do I need one?</h3>
+                            <p class="text-gray-600">
+                                A VPN (Virtual Private Network) encrypts your internet connection and routes it through secure servers, protecting your data from hackers, ISPs, and surveillance. It's essential for privacy, security, and accessing geo-restricted content.
+                            </p>
+                        </div>
+                        <div class="border-b border-gray-200 pb-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Is SecureVPN really secure?</h3>
+                            <p class="text-gray-600">
+                                Absolutely. We use military-grade AES-256 encryption, maintain a strict no-logs policy, and implement multiple security protocols to ensure your data remains private and protected at all times.
+                            </p>
+                        </div>
+                        <div class="border-b border-gray-200 pb-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">How many devices can I protect with one account?</h3>
+                            <p class="text-gray-600">
+                                A single SecureVPN account can protect up to 5 devices simultaneously across all major platforms including Windows, Mac, iOS, Android, and Linux.
+                            </p>
+                        </div>
+                        <div class="border-b border-gray-200 pb-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">What's your refund policy?</h3>
+                            <p class="text-gray-600">
+                                We offer a 30-day money-back guarantee on all plans. If you're not completely satisfied, simply contact our support team for a full refund, no questions asked.
+                            </p>
+                        </div>
+                        <div class="pb-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Do you offer enterprise solutions?</h3>
+                            <p class="text-gray-600">
+                                Yes, we provide customized enterprise VPN solutions with dedicated servers, centralized management, and priority support. <a href="#contact" class="text-blue-600 hover:underline">Contact our sales team</a> for more information.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-20 gradient-bg text-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Secure Your Digital Life?</h2>
+                <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+                    Join millions of users who trust SecureVPN for their privacy and security needs.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#pricing" class="btn btn-secondary py-3 px-8 rounded-lg text-lg font-medium">
+                        Choose Your Plan
+                    </a>
+                    <a href="#contact" class="btn bg-white text-blue-800 py-3 px-8 rounded-lg text-lg font-medium hover:bg-blue-100">
+                        Contact Sales
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="section-title text-3xl font-bold text-gray-800 inline-block">Contact Us</h2>
+                    <p class="mt-6 text-lg text-gray-600 max-w-3xl mx-auto">
+                        Have questions or need assistance? Our support team is available 24/7 to help you.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Get in Touch</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 text-blue-600 rounded-lg p-3 mr-4">
+                                    <i class="fas fa-envelope text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">Email Us</h4>
+                                    <p class="text-gray-600">support@securevpn.com</p>
+                                    <p class="text-gray-600">sales@securevpn.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 text-blue-600 rounded-lg p-3 mr-4">
+                                    <i class="fas fa-phone-alt text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">Call Us</h4>
+                                    <p class="text-gray-600">+1 (800) 123-4567 (Toll-free)</p>
+                                    <p class="text-gray-600">+1 (555) 123-4567 (International)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 text-blue-600 rounded-lg p-3 mr-4">
+                                    <i class="fas fa-comment-dots text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">Live Chat</h4>
+                                    <p class="text-gray-600">Available 24/7 on our website</p>
+                                    <a href="#" class="text-blue-600 hover:underline">Start Chat Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Send Us a Message</h3>
+                        <form class="space-y-4">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label for="subject" class="block text-sm font-medium text-gray-700 mb-1">Subject</label>
+                                <select id="subject" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                    <option>General Inquiry</option>
+                                    <option>Sales Question</option>
+                                    <option>Technical Support</option>
+                                    <option>Billing Question</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                                <textarea id="message" rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-full py-3 rounded-lg font-medium">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900 text-white pt-16 pb-8">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div>
+                        <div class="flex items-center mb-4">
+                            <img src="https://i.postimg.cc/k5V6hHks/Shielded-Network-Logo-Design.png" alt="SecureVPN Logo" class="h-10 w-auto mr-3">
+                            <span class="text-xl font-bold">SecureVPN</span>
+                        </div>
+                        <p class="text-gray-400 mb-4">
+                            Enterprise-grade cybersecurity solutions for businesses and individuals worldwide.
+                        </p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-white transition" aria-label="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition" aria-label="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4">Products</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">VPN for Business</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">VPN for Individuals</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Dedicated IP</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Enterprise Solutions</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">API Access</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4">Resources</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Blog</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Guides & Tutorials</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Help Center</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Status</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Developers</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4">Company</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Careers</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Press</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Partners</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                    <div class="text-gray-400 text-sm mb-4 md:mb-0">
+                        &copy; 2025 SecureVPN Technologies. All rights reserved.
+                    </div>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition">Privacy Policy</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition">Terms of Service</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition">Cookie Policy</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition">GDPR</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Admin Panel Content -->
+    <div id="adminPanel">
+        <div class="sidebar" role="navigation" aria-label="Admin Navigation">
+            <img src="https://i.postimg.cc/k5V6hHks/Shielded-Network-Logo-Design.png" alt="SecureVPN Admin Logo" class="logo">
+            <nav class="nav-links">
+                <button type="button" id="btnDashboard" class="active" aria-current="page" aria-controls="dashboardSection">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </button>
+                <button type="button" id="btnBuyPlan" aria-controls="buyPlanSection">
+                    <i class="fas fa-user-plus"></i> Add User
+                </button>
+                <button type="button" id="btnSettings">
+                    <i class="fas fa-cog"></i> Settings
+                </button>
+                <button type="button" id="btnReports">
+                    <i class="fas fa-chart-bar"></i> Reports
+                </button>
+                <button type="button" id="btnLogout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </nav>
+        </div>
+        <div class="main">
+            <header>
+                <h1 class="header-title" id="headerTitle">Dashboard</h1>
+                <div class="header-actions">
+                    <button class="btn-action" id="exportBtn">
+                        <i class="fas fa-file-export mr-1"></i> Export
+                    </button>
+                    <button class="btn-action" id="themeToggleBtn">
+                        <i class="fas fa-moon mr-1"></i> Dark Mode
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboardSection">
+                <div class="stats" aria-live="polite" aria-atomic="true">
+                    <div class="stat-card" tabindex="0" aria-label="Total Users">
+                        <div class="stat-number" id="totalUsers">0</div>
+                        <div class="stat-label">Total Users</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 12% from last month
+                        </div>
+                    </div>
+                    <div class="stat-card" tabindex="0" aria-label="Active Users">
+                        <div class="stat-number" id="activeUsers">0</div>
+                        <div class="stat-label">Active Users</div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 8% from last month
+                        </div>
+                    </div>
+                    <div class="stat-card" tabindex="0" aria-label="Expired Users">
+                        <div class="stat-number" id="expiredUsers">0</div>
+                        <div class="stat-label">Expired Users</div>
+                        <div class="stat-change negative">
+                            <i class="fas fa-arrow-down"></i> 5% from last month
+                        </div>
+                    </div>
+                    <div class="stat-card" tabindex="0" aria-label="Banned Users">
+                        <div class="stat-number" id="bannedUsers">0</div>
+                        <div class="stat-label">Banned Users</div>
+                        <div class="stat-change">
+                            <i class="fas fa-equals"></i> No change
+                        </div>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="search-bar">
+                            <i class="fas fa-search"></i>
+                            <input type="search" id="userSearch" placeholder="Search users..." aria-label="Search users">
+                        </div>
+                        <div class="pagination" id="pagination"></div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table role="table" aria-label="User VPN plans table">
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="sortable" data-sort="username" tabindex="0" aria-sort="none">Username</th>
+                                    <th scope="col">Password</th>
+                                    <th scope="col" class="sortable" data-sort="plan" tabindex="0" aria-sort="none">Plan</th>
+                                    <th scope="col" class="sortable" data-sort="startDate" tabindex="0" aria-sort="none">Start Date</th>
+                                    <th scope="col" class="sortable" data-sort="expiryDate" tabindex="0" aria-sort="none">Expiry Date</th>
+                                    <th scope="col" class="sortable" data-sort="status" tabindex="0" aria-sort="none">Status</th>
+                                    <th scope="col">Days Left</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add User Section -->
+            <section id="buyPlanSection" hidden>
+                <div class="form-wrapper">
+                    <h1 class="form-title">Add New User</h1>
+                    <form id="addUserForm" novalidate>
+                        <div id="formMessage" class="form-message hidden" role="alert"></div>
+                        
+                        <div class="form-group">
+                            <label for="usernameInput" class="form-label">Username</label>
+                            <input type="text" id="usernameInput" name="username" class="form-control" placeholder="Enter username" required>
+                            <div class="invalid-feedback">Please provide a valid username (3-20 chars, letters, numbers, _ and -)</div>
+                            <small class="form-help">3-20 characters, letters, numbers, _ and - allowed.</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="passwordInput" class="form-label">Password</label>
+                            <div class="password-field">
+                                <input type="password" id="passwordInput" name="password" class="form-control" placeholder="Enter password" required>
+                                <button type="button" class="password-toggle" id="togglePassword" aria-label="Toggle password visibility">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div id="passwordStrength" class="password-strength"></div>
+                            <div class="invalid-feedback">Password must be 6-30 chars with uppercase, number, and special char</div>
+                            <small class="form-help">6-30 characters, include uppercase, number, and special character.</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmPasswordInput" class="form-label">Confirm Password</label>
+                            <div class="password-field">
+                                <input type="password" id="confirmPasswordInput" name="confirmPassword" class="form-control" placeholder="Confirm password" required>
+                                <button type="button" class="password-toggle" id="toggleConfirmPassword" aria-label="Toggle confirm password visibility">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="invalid-feedback">Passwords do not match</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="planSelect" class="form-label">Plan</label>
+                            <select id="planSelect" name="plan" class="form-control" required>
+                                <option value="">Select a plan</option>
+                                <option value="Basic-1w">Basic (1 Week)</option>
+                                <option value="Premium-1m">Premium (1 Month)</option>
+                                <option value="Premium-3m">Premium (3 Months)</option>
+                                <option value="Ultimate-1y">Ultimate (1 Year)</option>
+                            </select>
+                            <div class="invalid-feedback">Please select a plan</div>
+                        </div>
+                        
+                        <button type="submit" id="addUserSubmit" class="btn-submit">
+                            <i class="fas fa-user-plus mr-2"></i> Add User
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settingsSection" hidden>
+                <div class="form-wrapper">
+                    <h1 class="form-title">System Settings</h1>
+                    <form id="settingsForm">
+                        <div class="form-group">
+                            <label class="form-label">System Theme</label>
+                            <div class="flex items-center space-x-4">
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="theme" value="light" checked class="form-radio text-blue-600">
+                                    <span class="ml-2">Light Mode</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="theme" value="dark" class="form-radio text-blue-600">
+                                    <span class="ml-2">Dark Mode</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="theme" value="system" class="form-radio text-blue-600">
+                                    <span class="ml-2">System Default</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="itemsPerPage" class="form-label">Items Per Page</label>
+                            <select id="itemsPerPage" name="itemsPerPage" class="form-control">
+                                <option value="10">10</option>
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Export Format</label>
+                            <div class="flex items-center space-x-4">
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="exportFormat" value="csv" checked class="form-radio text-blue-600">
+                                    <span class="ml-2">CSV</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="exportFormat" value="json" class="form-radio text-blue-600">
+                                    <span class="ml-2">JSON</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="exportFormat" value="excel" class="form-radio text-blue-600">
+                                    <span class="ml-2">Excel</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-save mr-2"></i> Save Settings
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reportsSection" hidden>
+                <div class="table-container">
+                    <h2 class="text-xl font-bold text-gray-800 mb-6">Usage Reports</h2>
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-medium text-gray-700">Monthly User Growth</h3>
+                            <div class="flex space-x-2">
+                                <select class="form-control text-sm py-1">
+                                    <option>Last 6 Months</option>
+                                    <option>Last Year</option>
+                                    <option>Last 2 Years</option>
+                                </select>
+                                <button class="btn-action py-1 px-3 text-sm">
+                                    <i class="fas fa-download mr-1"></i> Export
+                                </button>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg border border-gray-200 h-64 flex items-center justify-center">
+                            <p class="text-gray-500">User growth chart will be displayed here</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-medium text-gray-700">Plan Distribution</h3>
+                            <div class="flex space-x-2">
+                                <select class="form-control text-sm py-1">
+                                    <option>Current</option>
+                                    <option>Last Month</option>
+                                    <option>Last Quarter</option>
+                                </select>
+                                <button class="btn-action py-1 px-3 text-sm">
+                                    <i class="fas fa-download mr-1"></i> Export
+                                </button>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg border border-gray-200 h-64 flex items-center justify-center">
+                            <p class="text-gray-500">Plan distribution pie chart will be displayed here</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-medium text-gray-700">Geographical Distribution</h3>
+                            <div class="flex space-x-2">
+                                <select class="form-control text-sm py-1">
+                                    <option>Top Countries</option>
+                                    <option>All Countries</option>
+                                </select>
+                                <button class="btn-action py-1 px-3 text-sm">
+                                    <i class="fas fa-download mr-1"></i> Export
+                                </button>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg border border-gray-200 h-64 flex items-center justify-center">
+                            <p class="text-gray-500">Geographical distribution map will be displayed here</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Confirmation Modal -->
+        <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle" aria-describedby="confirmModalText">
+            <div class="modal">
+                <h3 class="modal-title" id="confirmModalTitle">Confirm Action</h3>
+                <p class="modal-text" id="confirmModalText">Are you sure you want to perform this action?</p>
+                <div class="modal-actions">
+                    <button class="modal-btn modal-btn-cancel" id="cancelActionBtn">Cancel</button>
+                    <button class="modal-btn modal-btn-confirm" id="confirmActionBtn">Confirm</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit User Modal -->
+        <div class="modal-overlay" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+            <div class="modal">
+                <h3 class="modal-title" id="editModalTitle">Edit User</h3>
+                <form id="editUserForm" class="edit-form">
+                    <div class="form-group">
+                        <label for="editUsername" class="form-label">Username</label>
+                        <input type="text" id="editUsername" class="form-control" disabled>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editPassword" class="form-label">New Password (leave blank to keep current)</label>
+                        <div class="password-field">
+                            <input type="password" id="editPassword" class="form-control">
+                            <button type="button" class="password-toggle" id="toggleEditPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div id="passwordStrengthEdit" class="password-strength"></div>
+                        <small class="form-help">6-30 characters, include uppercase, number, and special character.</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editPlan" class="form-label">Plan</label>
+                        <select id="editPlan" class="form-control">
+                            <option value="Basic-1w">Basic (1 Week)</option>
+                            <option value="Premium-1m">Premium (1 Month)</option>
+                            <option value="Premium-3m">Premium (3 Months)</option>
+                            <option value="Ultimate-1y">Ultimate (1 Year)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editStatus" class="form-label">Status</label>
+                        <select id="editStatus" class="form-control">
+                            <option value="active">Active</option>
+                            <option value="expired">Expired</option>
+                            <option value="banned">Banned</option>
+                        </select>
+                    </div>
+                    
+                    <div class="edit-actions">
+                        <button type="button" class="edit-btn edit-btn-cancel" id="cancelEditBtn">Cancel</button>
+                        <button type="submit" class="edit-btn edit-btn-save" id="saveEditBtn">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+    </div>
+
+    <script>
+        // Enhanced Admin Panel with Modern JavaScript
+        class AdminPanel {
+            constructor() {
+                this.users = [];
+                this.currentSort = { field: null, direction: 'asc' };
+                this.currentPage = 1;
+                this.itemsPerPage = 10;
+                this.theme = 'light';
+                this.currentAction = null;
+                this.currentUser = null;
+                
+                // DOM Elements
+                this.elements = {
+                    adminPanel: document.getElementById('adminPanel'),
+                    // Navigation
+                    btnDashboard: document.getElementById('btnDashboard'),
+                    btnBuyPlan: document.getElementById('btnBuyPlan'),
+                    btnSettings: document.getElementById('btnSettings'),
+                    btnReports: document.getElementById('btnReports'),
+                    btnLogout: document.getElementById('btnLogout'),
+                    // Sections
+                    dashboardSection: document.getElementById('dashboardSection'),
+                    buyPlanSection: document.getElementById('buyPlanSection'),
+                    settingsSection: document.getElementById('settingsSection'),
+                    reportsSection: document.getElementById('reportsSection'),
+                    // Header
+                    headerTitle: document.getElementById('headerTitle'),
+                    // Dashboard
+                    totalUsers: document.getElementById('totalUsers'),
+                    activeUsers: document.getElementById('activeUsers'),
+                    expiredUsers: document.getElementById('expiredUsers'),
+                    bannedUsers: document.getElementById('bannedUsers'),
+                    userSearch: document.getElementById('userSearch'),
+                    usersTableBody: document.getElementById('usersTableBody'),
+                    pagination: document.getElementById('pagination'),
+                    exportBtn: document.getElementById('exportBtn'),
+                    themeToggleBtn: document.getElementById('themeToggleBtn'),
+                    // Add User Form
+                    addUserForm: document.getElementById('addUserForm'),
+                    usernameInput: document.getElementById('usernameInput'),
+                    passwordInput: document.getElementById('passwordInput'),
+                    confirmPasswordInput: document.getElementById('confirmPasswordInput'),
+                    planSelect: document.getElementById('planSelect'),
+                    addUserSubmit: document.getElementById('addUserSubmit'),
+                    formMessage: document.getElementById('formMessage'),
+                    togglePassword: document.getElementById('togglePassword'),
+                    toggleConfirmPassword: document.getElementById('toggleConfirmPassword'),
+                    passwordStrength: document.getElementById('passwordStrength'),
+                    // Modals
+                    confirmModal: document.getElementById('confirmModal'),
+                    confirmModalTitle: document.getElementById('confirmModalTitle'),
+                    confirmModalText: document.getElementById('confirmModalText'),
+                    cancelActionBtn: document.getElementById('cancelActionBtn'),
+                    confirmActionBtn: document.getElementById('confirmActionBtn'),
+                    editModal: document.getElementById('editModal'),
+                    editUserForm: document.getElementById('editUserForm'),
+                    editUsername: document.getElementById('editUsername'),
+                    editPassword: document.getElementById('editPassword'),
+                    editPlan: document.getElementById('editPlan'),
+                    editStatus: document.getElementById('editStatus'),
+                    toggleEditPassword: document.getElementById('toggleEditPassword'),
+                    passwordStrengthEdit: document.getElementById('passwordStrengthEdit'),
+                    cancelEditBtn: document.getElementById('cancelEditBtn'),
+                    saveEditBtn: document.getElementById('saveEditBtn'),
+                    // Toast
+                    toast: document.getElementById('toast'),
+                    // Settings
+                    settingsForm: document.getElementById('settingsForm'),
+                    itemsPerPage: document.getElementById('itemsPerPage')
+                };
+                
+                // Plan durations in days
+                this.planDurations = {
+                    'Basic-1w': 7,
+                    'Premium-1m': 30,
+                    'Premium-3m': 90,
+                    'Premium-6m': 180,
+                    'Ultimate-1y': 365
+                };
+                
+                // Initialize
+                this.init();
+            }
+            
+            init() {
+                // Load data
+                this.loadUsers();
+                
+                // Set up event listeners
+                this.setupEventListeners();
+                
+                // Render initial view
+                this.renderDashboard();
+                
+                // Check for saved theme preference
+                this.loadThemePreference();
+            }
+            
+            setupEventListeners() {
+                // Navigation
+                this.elements.btnDashboard.addEventListener('click', () => this.showSection('dashboard'));
+                this.elements.btnBuyPlan.addEventListener('click', () => this.showSection('addUser'));
+                this.elements.btnSettings.addEventListener('click', () => this.showSection('settings'));
+                this.elements.btnReports.addEventListener('click', () => this.showSection('reports'));
+                this.elements.btnLogout.addEventListener('click', () => this.logout());
+                
+                // Theme toggle
+                this.elements.themeToggleBtn.addEventListener('click', () => this.toggleTheme());
+                
+                // Search
+                this.elements.userSearch.addEventListener('input', this.debounce(() => {
+                    this.currentPage = 1;
+                    this.renderUsersTable();
+                }, 300));
+                
+                // Export
+                this.elements.exportBtn.addEventListener('click', () => this.exportData());
+                
+                // Add user form
+                this.elements.addUserForm.addEventListener('submit', (e) => this.handleAddUser(e));
+                
+                // Password visibility toggles
+                this.elements.togglePassword.addEventListener('click', () => this.togglePasswordVisibility('passwordInput', 'togglePassword'));
+                this.elements.toggleConfirmPassword.addEventListener('click', () => this.togglePasswordVisibility('confirmPasswordInput', 'toggleConfirmPassword'));
+                this.elements.toggleEditPassword.addEventListener('click', () => this.togglePasswordVisibility('editPassword', 'toggleEditPassword'));
+                
+                // Password strength indicators
+                this.elements.passwordInput.addEventListener('input', () => this.updatePasswordStrength('passwordInput', 'passwordStrength'));
+                this.elements.editPassword.addEventListener('input', () => this.updatePasswordStrength('editPassword', 'passwordStrengthEdit'));
+                
+                // Confirmation modal
+                this.elements.cancelActionBtn.addEventListener('click', () => this.closeModal('confirmModal'));
+                this.elements.confirmActionBtn.addEventListener('click', () => this.confirmAction());
+                
+                // Edit user modal
+                this.elements.cancelEditBtn.addEventListener('click', () => this.closeModal('editModal'));
+                this.elements.editUserForm.addEventListener('submit', (e) => this.handleEditUser(e));
+                
+                // Settings form
+                this.elements.settingsForm.addEventListener('submit', (e) => this.handleSettingsSave(e));
+                
+                // Sortable table headers
+                document.querySelectorAll('th.sortable').forEach(th => {
+                    th.addEventListener('click', () => {
+                        const field = th.dataset.sort;
+                        this.sortUsers(field);
+                    });
+                });
+            }
+            
+            showSection(section) {
+                // Hide all sections
+                this.elements.dashboardSection.hidden = true;
+                this.elements.buyPlanSection.hidden = true;
+                this.elements.settingsSection.hidden = true;
+                this.elements.reportsSection.hidden = true;
+                
+                // Remove active class from all nav buttons
+                this.elements.btnDashboard.classList.remove('active');
+                this.elements.btnBuyPlan.classList.remove('active');
+                this.elements.btnSettings.classList.remove('active');
+                this.elements.btnReports.classList.remove('active');
+                
+                // Show selected section and set active button
+                switch(section) {
+                    case 'dashboard':
+                        this.elements.dashboardSection.hidden = false;
+                        this.elements.btnDashboard.classList.add('active');
+                        this.elements.headerTitle.textContent = 'Dashboard';
+                        this.renderUsersTable();
+                        break;
+                    case 'addUser':
+                        this.elements.buyPlanSection.hidden = false;
+                        this.elements.btnBuyPlan.classList.add('active');
+                        this.elements.headerTitle.textContent = 'Add New User';
+                        this.elements.addUserForm.reset();
+                        break;
+                    case 'settings':
+                        this.elements.settingsSection.hidden = false;
+                        this.elements.btnSettings.classList.add('active');
+                        this.elements.headerTitle.textContent = 'Settings';
+                        break;
+                    case 'reports':
+                        this.elements.reportsSection.hidden = false;
+                        this.elements.btnReports.classList.add('active');
+                        this.elements.headerTitle.textContent = 'Reports';
+                        break;
+                }
+            }
+            
+            loadUsers() {
+                // In a real app, this would be an API call
+                const storedUsers = localStorage.getItem('securevpn_users');
+                if (storedUsers) {
+                    this.users = JSON.parse(storedUsers).map(user => ({
+                        ...user,
+                        startDate: new Date(user.startDate),
+                        expiryDate: new Date(user.expiryDate)
+                    }));
+                } else {
+                    // Sample data for demo
+                    this.users = [
+                        {
+                            username: 'admin',
+                            password: 'hashedpassword',
+                            plan: 'Ultimate-1y',
+                            startDate: new Date(),
+                            expiryDate: new Date(new Date().setFullYear(new Date().getFullYear() + 1)),
+                            status: 'active'
+                        },
+                        {
+                            username: 'johndoe',
+                            password: 'hashedpassword',
+                            plan: 'Premium-3m',
+                            startDate: new Date(),
+                            expiryDate: new Date(new Date().setMonth(new Date().getMonth() + 3)),
+                            status: 'active'
+                        },
+                        {
+                            username: 'janedoe',
+                            password: 'hashedpassword',
+                            plan: 'Premium-1m',
+                            startDate: new Date(new Date().setMonth(new Date().getMonth() - 2)),
+                            expiryDate: new Date(new Date().setMonth(new Date().getMonth() - 1)),
+                            status: 'expired'
+                        },
+                        {
+                            username: 'banneduser',
+                            password: 'hashedpassword',
+                            plan: 'Basic-1w',
+                            startDate: new Date(new Date().setMonth(new Date().getMonth() - 3)),
+                            expiryDate: new Date(new Date().setMonth(new Date().getMonth() - 3 + 0.25)),
+                            status: 'banned'
+                        }
+                    ];
+                    this.saveUsers();
+                }
+            }
+            
+            saveUsers() {
+                localStorage.setItem('securevpn_users', JSON.stringify(this.users));
+            }
+            
+            renderDashboard() {
+                this.renderStats();
+                this.renderUsersTable();
+            }
+            
+            renderStats() {
+                const total = this.users.length;
+                const active = this.users.filter(user => this.getUserStatus(user) === 'active').length;
+                const expired = this.users.filter(user => this.getUserStatus(user) === 'expired').length;
+                const banned = this.users.filter(user => this.getUserStatus(user) === 'banned').length;
+                
+                this.elements.totalUsers.textContent = total;
+                this.elements.activeUsers.textContent = active;
+                this.elements.expiredUsers.textContent = expired;
+                this.elements.bannedUsers.textContent = banned;
+            }
+            
+            renderUsersTable() {
+                const searchTerm = this.elements.userSearch.value.toLowerCase();
+                let filteredUsers = this.users;
+                
+                // Apply search filter
+                if (searchTerm) {
+                    filteredUsers = this.users.filter(user => 
+                        user.username.toLowerCase().includes(searchTerm) || 
+                        user.plan.toLowerCase().includes(searchTerm)
+                    );
+                }
+                
+                // Apply sorting
+                if (this.currentSort.field) {
+                    filteredUsers.sort((a, b) => {
+                        let comparison = 0;
+                        
+                        if (this.currentSort.field === 'username' || this.currentSort.field === 'plan') {
+                            comparison = a[this.currentSort.field].localeCompare(b[this.currentSort.field]);
+                        } else if (this.currentSort.field === 'startDate' ||  this.currentSort.field === 'expiryDate') {
+                            comparison = a[this.currentSort.field] - b[this.currentSort.field];
+                        } else if (this.currentSort.field === 'status') {
+                            comparison = this.getUserStatus(a).localeCompare(this.getUserStatus(b));
+                        }
+                        
+                        return this.currentSort.direction === 'asc' ? comparison : -comparison;
+                    });
+                }
+                
+                // Pagination
+                const totalPages = Math.ceil(filteredUsers.length / this.itemsPerPage);
+                const startIndex = (this.currentPage - 1) * this.itemsPerPage;
+                const paginatedUsers = filteredUsers.slice(startIndex, startIndex + this.itemsPerPage);
+                
+                // Render table rows
+                this.elements.usersTableBody.innerHTML = '';
+                
+                if (paginatedUsers.length === 0) {
+                    this.elements.usersTableBody.innerHTML = `
+                        <tr>
+                            <td colspan="8" class="text-center py-4 text-gray-500">No users found</td>
+                        </tr>
+                    `;
+                } else {
+                    paginatedUsers.forEach(user => {
+                        const status = this.getUserStatus(user);
+                        const daysLeft = this.getDaysLeft(user);
+                        
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${user.username}</td>
+                            <td>••••••••</td>
+                            <td>${this.getPlanName(user.plan)}</td>
+                            <td>${this.formatDate(user.startDate)}</td>
+                            <td>${this.formatDate(user.expiryDate)}</td>
+                            <td>
+                                <span class="status-badge status-${status}">
+                                    <i class="fas fa-circle"></i> ${status.charAt(0).toUpperCase() + status.slice(1)}
+                                </span>
+                            </td>
+                            <td>${daysLeft > 0 ? daysLeft : '-'}</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-table btn-edit" data-username="${user.username}">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    ${status === 'banned' ? `
+                                        <button class="btn-table btn-unban" data-username="${user.username}">
+                                            <i class="fas fa-check-circle"></i> Unban
+                                        </button>
+                                    ` : `
+                                        <button class="btn-table btn-delete" data-username="${user.username}">
+                                            <i class="fas fa-ban"></i> Ban
+                                        </button>
+                                    `}
+                                </div>
+                            </td>
+                        `;
+                        this.elements.usersTableBody.appendChild(row);
+                    });
+                }
+                
+                // Render pagination
+                this.renderPagination(totalPages);
+                
+                // Add event listeners to action buttons
+                this.setupTableActions();
+                
+                // Update sort indicators
+                this.updateSortIndicators();
+            }
+            
+            renderPagination(totalPages) {
+                this.elements.pagination.innerHTML = '';
+                
+                if (totalPages <= 1) return;
+                
+                // Previous button
+                const prevButton = document.createElement('button');
+                prevButton.textContent = 'Previous';
+                prevButton.disabled = this.currentPage === 1;
+                prevButton.addEventListener('click', () => {
+                    if (this.currentPage > 1) {
+                        this.currentPage--;
+                        this.renderUsersTable();
+                    }
+                });
+                this.elements.pagination.appendChild(prevButton);
+                
+                // Page info
+                const pageInfo = document.createElement('span');
+                pageInfo.className = 'pagination-info';
+                pageInfo.textContent = `Page ${this.currentPage} of ${totalPages}`;
+                this.elements.pagination.appendChild(pageInfo);
+                
+                // Next button
+                const nextButton = document.createElement('button');
+                nextButton.textContent = 'Next';
+                nextButton.disabled = this.currentPage === totalPages;
+                nextButton.addEventListener('click', () => {
+                    if (this.currentPage < totalPages) {
+                        this.currentPage++;
+                        this.renderUsersTable();
+                    }
+                });
+                this.elements.pagination.appendChild(nextButton);
+            }
+            
+            setupTableActions() {
+                // Edit buttons
+                document.querySelectorAll('.btn-edit').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const username = btn.dataset.username;
+                        this.showEditUserModal(username);
+                    });
+                });
+                
+                // Ban buttons
+                document.querySelectorAll('.btn-delete').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const username = btn.dataset.username;
+                        this.showConfirmModal(
+                            'Ban User',
+                            `Are you sure you want to ban user <strong>${username}</strong>?`,
+                            'ban',
+                            username
+                        );
+                    });
+                });
+                
+                // Unban buttons
+                document.querySelectorAll('.btn-unban').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const username = btn.dataset.username;
+                        this.showConfirmModal(
+                            'Unban User',
+                            `Are you sure you want to unban user <strong>${username}</strong>?`,
+                            'unban',
+                            username
+                        );
+                    });
+                });
+            }
+            
+            sortUsers(field) {
+                if (this.currentSort.field === field) {
+                    this.currentSort.direction = this.currentSort.direction === 'asc' ? 'desc' : 'asc';
+                } else {
+                    this.currentSort.field = field;
+                    this.currentSort.direction = 'asc';
+                }
+                
+                this.renderUsersTable();
+            }
+            
+            updateSortIndicators() {
+                document.querySelectorAll('th.sortable').forEach(th => {
+                    th.classList.remove('asc', 'desc');
+                    
+                    if (th.dataset.sort === this.currentSort.field) {
+                        th.classList.add(this.currentSort.direction);
+                        th.setAttribute('aria-sort', this.currentSort.direction);
+                    } else {
+                        th.setAttribute('aria-sort', 'none');
+                    }
+                });
+            }
+            
+            showConfirmModal(title, text, action, username) {
+                this.currentAction = { type: action, username };
+                this.elements.confirmModalTitle.textContent = title;
+                this.elements.confirmModalText.innerHTML = text;
+                this.openModal('confirmModal');
+            }
+            
+            confirmAction() {
+                if (!this.currentAction) return;
+                
+                const { type, username } = this.currentAction;
+                const userIndex = this.users.findIndex(u => u.username === username);
+                
+                if (userIndex !== -1) {
+                    if (type === 'ban') {
+                        this.users[userIndex].status = 'banned';
+                        this.showToast('User banned successfully', 'success');
+                    } else if (type === 'unban') {
+                        this.users[userIndex].status = 'active';
+                        this.showToast('User unbanned successfully', 'success');
+                    }
+                    
+                    this.saveUsers();
+                    this.renderStats();
+                    this.renderUsersTable();
+                }
+                
+                this.closeModal('confirmModal');
+                this.currentAction = null;
+            }
+            
+            showEditUserModal(username) {
+                const user = this.users.find(u => u.username === username);
+                
+                if (user) {
+                    this.currentUser = user;
+                    this.elements.editUsername.value = user.username;
+                    this.elements.editPlan.value = user.plan;
+                    this.elements.editStatus.value = this.getUserStatus(user);
+                    this.elements.editPassword.value = '';
+                    this.openModal('editModal');
+                }
+            }
+            
+            handleEditUser(e) {
+                e.preventDefault();
+                
+                if (!this.currentUser) return;
+                
+                const userIndex = this.users.findIndex(u => u.username === this.currentUser.username);
+                if (userIndex === -1) return;
+                
+                const password = this.elements.editPassword.value;
+                const plan = this.elements.editPlan.value;
+                const status = this.elements.editStatus.value;
+                
+                // Update password if provided
+                if (password) {
+                    // In a real app, you would hash the password
+                    this.users[userIndex].password = password;
+                }
+                
+                // Update plan if changed
+                if (plan !== this.currentUser.plan) {
+                    this.users[userIndex].plan = plan;
+                    
+                    // Update dates if plan changed
+                    const today = new Date();
+                    const expiryDate = new Date(today);
+                    expiryDate.setDate(today.getDate() + this.planDurations[plan]);
+                    
+                    this.users[userIndex].startDate = today;
+                    this.users[userIndex].expiryDate = expiryDate;
+                }
+                
+                // Update status
+                if (status === 'banned') {
+                    this.users[userIndex].status = 'banned';
+                } else {
+                    this.users[userIndex].status = 'active';
+                }
+                
+                this.saveUsers();
+                this.renderStats();
+                this.renderUsersTable();
+                this.closeModal('editModal');
+                this.showToast('User updated successfully', 'success');
+                this.currentUser = null;
+            }
+            
+            handleAddUser(e) {
+                e.preventDefault();
+                
+                // Validate form
+                const username = this.elements.usernameInput.value.trim();
+                const password = this.elements.passwordInput.value;
+                const confirmPassword = this.elements.confirmPasswordInput.value;
+                const plan = this.elements.planSelect.value;
+                
+                // Reset form message
+                this.elements.formMessage.className = 'form-message hidden';
+                this.elements.formMessage.textContent = '';
+                
+                // Validate username
+                if (!this.validateUsername(username)) {
+                    this.elements.usernameInput.classList.add('is-invalid');
+                    this.showFormMessage('Username must be 3-20 characters (letters, numbers, _ and -)', false);
+                    return;
+                } else {
+                    this.elements.usernameInput.classList.remove('is-invalid');
+                }
+                
+                // Check if username exists
+                if (this.users.some(u => u.username === username)) {
+                    this.elements.usernameInput.classList.add('is-invalid');
+                    this.showFormMessage('Username already exists', false);
+                    return;
+                }
+                
+                // Validate password
+                if (!this.validatePassword(password)) {
+                    this.elements.passwordInput.classList.add('is-invalid');
+                    this.showFormMessage('Password must be 6-30 characters with uppercase, number, and special character', false);
+                    return;
+                } else {
+                    this.elements.passwordInput.classList.remove('is-invalid');
+                }
+                
+                // Validate password confirmation
+                if (password !== confirmPassword) {
+                    this.elements.confirmPasswordInput.classList.add('is-invalid');
+                    this.showFormMessage('Passwords do not match', false);
+                    return;
+                } else {
+                    this.elements.confirmPasswordInput.classList.remove('is-invalid');
+                }
+                
+                // Validate plan
+                if (!plan) {
+                    this.elements.planSelect.classList.add('is-invalid');
+                    this.showFormMessage('Please select a plan', false);
+                    return;
+                } else {
+                    this.elements.planSelect.classList.remove('is-invalid');
+                }
+                
+                // Create new user
+                const today = new Date();
+                const expiryDate = new Date(today);
+                expiryDate.setDate(today.getDate() + this.planDurations[plan]);
+                
+                const newUser = {
+                    username,
+                    password, // In a real app, you would hash this
+                    plan,
+                    startDate: today,
+                    expiryDate,
+                    status: 'active'
+                };
+                
+                this.users.push(newUser);
+                this.saveUsers();
+                this.renderStats();
+                this.showSection('dashboard');
+                this.showToast('User added successfully', 'success');
+                this.elements.addUserForm.reset();
+            }
+            
+            handleSettingsSave(e) {
+                e.preventDefault();
+                
+                // Save items per page preference
+                this.itemsPerPage = parseInt(this.elements.itemsPerPage.value);
+                
+                // Save theme preference
+                const theme = document.querySelector('input[name="theme"]:checked').value;
+                this.setTheme(theme);
+                
+                this.showToast('Settings saved successfully', 'success');
+            }
+            
+            exportData() {
+                // In a real app, this would generate a file for download
+                const exportFormat = document.querySelector('input[name="exportFormat"]:checked').value;
+                let exportData;
+                
+                if (exportFormat === 'csv') {
+                    // Generate CSV
+                    const headers = ['Username', 'Plan', 'Start Date', 'Expiry Date', 'Status'];
+                    const rows = this.users.map(user => [
+                        user.username,
+                        this.getPlanName(user.plan),
+                        this.formatDate(user.startDate),
+                        this.formatDate(user.expiryDate),
+                        this.getUserStatus(user)
+                    ]);
+                    
+                    exportData = [headers, ...rows].map(row => row.join(',')).join('\n');
+                } else if (exportFormat === 'json') {
+                    // Generate JSON
+                    exportData = JSON.stringify(this.users, null, 2);
+                } else {
+                    // For Excel, we'd typically use a library in a real app
+                    exportData = 'Excel export would be generated here';
+                }
+                
+                console.log('Export data:', exportData); // In a real app, this would trigger a download
+                this.showToast(`Data exported as ${exportFormat.toUpperCase()}`, 'success');
+            }
+            
+            logout() {
+                // In a real app, this would clear authentication and redirect
+                this.elements.adminPanel.style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                document.getElementById('loginModal').classList.add('hidden');
+                this.showToast('Logged out successfully', 'success');
+            }
+            
+            toggleTheme() {
+                const newTheme = this.theme === 'light' ? 'dark' : 'light';
+                this.setTheme(newTheme);
+                
+                // Update button text
+                this.elements.themeToggleBtn.innerHTML = `
+                    <i class="fas fa-${newTheme === 'dark' ? 'sun' : 'moon'} mr-1"></i> 
+                    ${newTheme === 'dark' ? 'Light' : 'Dark'} Mode
+                `;
+            }
+            
+            setTheme(theme) {
+                this.theme = theme;
+                this.elements.adminPanel.setAttribute('data-theme', theme);
+                localStorage.setItem('securevpn_admin_theme', theme);
+            }
+            
+            loadThemePreference() {
+                const savedTheme = localStorage.getItem('securevpn_admin_theme');
+                if (savedTheme) {
+                    this.setTheme(savedTheme);
+                    
+                    // Update button text
+                    this.elements.themeToggleBtn.innerHTML = `
+                        <i class="fas fa-${savedTheme === 'dark' ? 'sun' : 'moon'} mr-1"></i> 
+                        ${savedTheme === 'dark' ? 'Light' : 'Dark'} Mode
+                    `;
+                }
+            }
+            
+            openModal(modalId) {
+                document.getElementById(modalId).classList.add('active');
+            }
+            
+            closeModal(modalId) {
+                document.getElementById(modalId).classList.remove('active');
+            }
+            
+            showFormMessage(message, isSuccess) {
+                this.elements.formMessage.className = `form-message ${isSuccess ? 'form-success' : 'form-error'}`;
+                this.elements.formMessage.textContent = message;
+                this.elements.formMessage.hidden = false;
+            }
+            
+            showToast(message, type) {
+                const toast = this.elements.toast;
+                toast.className = `toast ${type}`;
+                toast.innerHTML = `
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'exclamation-triangle'}"></i>
+                    ${message}
+                `;
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 5000);
+            }
+            
+            togglePasswordVisibility(inputId, toggleId) {
+                const input = document.getElementById(inputId);
+                const toggle = document.getElementById(toggleId);
+                
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    toggle.innerHTML = '<i class="fas fa-eye-slash"></i>';
+                } else {
+                    input.type = 'password';
+                    toggle.innerHTML = '<i class="fas fa-eye"></i>';
+                }
+            }
+            
+            updatePasswordStrength(inputId, strengthId) {
+                const password = document.getElementById(inputId).value;
+                const strengthBar = document.getElementById(strengthId);
+                
+                if (!password) {
+                    strengthBar.className = 'password-strength';
+                    strengthBar.style.width = '0%';
+                    return;
+                }
+                
+                // Simple password strength calculation
+                let strength = 0;
+                
+                // Length
+                if (password.length >= 8) strength += 1;
+                if (password.length >= 12) strength += 1;
+                
+                // Complexity
+                if (/[A-Z]/.test(password)) strength += 1;
+                if (/[0-9]/.test(password)) strength += 1;
+                if (/[^A-Za-z0-9]/.test(password)) strength += 1;
+                
+                // Update strength bar
+                let width, className;
+                
+                if (strength <= 2) {
+                    width = '25%';
+                    className = 'strength-weak';
+                } else if (strength <= 3) {
+                    width = '50%';
+                    className = 'strength-medium';
+                } else if (strength <= 4) {
+                    width = '75%';
+                    className = 'strength-good';
+                } else {
+                    width = '100%';
+                    className = 'strength-strong';
+                }
+                
+                strengthBar.className = `password-strength ${className}`;
+                strengthBar.style.width = width;
+            }
+            
+            validateUsername(username) {
+                return /^[a-zA-Z0-9_-]{3,20}$/.test(username);
+            }
+            
+            validatePassword(password) {
+                return /^(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{6,30}$/.test(password);
+            }
+            
+            getUserStatus(user) {
+                if (user.status === 'banned') return 'banned';
+                
+                const today = new Date();
+                if (today > user.expiryDate) return 'expired';
+                
+                return 'active';
+            }
+            
+            getDaysLeft(user) {
+                const today = new Date();
+                const expiryDate = new Date(user.expiryDate);
+                
+                if (today > expiryDate) return 0;
+                
+                const diffTime = expiryDate - today;
+                return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            }
+            
+            getPlanName(planCode) {
+                const planNames = {
+                    'Basic-1w': 'Basic (1 Week)',
+                    'Premium-1m': 'Premium (1 Month)',
+                    'Premium-3m': 'Premium (3 Months)',
+                    'Ultimate-1y': 'Ultimate (1 Year)'
+                };
+                
+                return planNames[planCode] || planCode;
+            }
+            
+            formatDate(date) {
+                return date.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                });
+            }
+            
+            debounce(func, wait) {
+                let timeout;
+                return function() {
+                    const context = this;
+                    const args = arguments;
+                    clearTimeout(timeout);
+                    timeout = setTimeout(() => {
+                        func.apply(context, args);
+                    }, wait);
+                };
+            }
+        }
+
+        // Main Website Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobileMenuButton');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Login modal functionality
+            const loginModal = document.getElementById('loginModal');
+            const openModalButtons = [
+                document.getElementById('openModal'),
+                document.getElementById('openModalMobile')
+            ];
+            const closeModalButton = document.getElementById('closeModal');
+            
+            openModalButtons.forEach(button => {
+                if (button) {
+                    button.addEventListener('click', function() {
+                        loginModal.classList.remove('hidden');
+                    });
+                }
+            });
+            
+            closeModalButton.addEventListener('click', function() {
+                loginModal.classList.add('hidden');
+            });
+            
+            // Toggle login password visibility
+            const toggleLoginPassword = document.getElementById('toggleLoginPassword');
+            const loginPassword = document.getElementById('password');
+            
+            if (toggleLoginPassword && loginPassword) {
+                toggleLoginPassword.addEventListener('click', function() {
+                    if (loginPassword.type === 'password') {
+                        loginPassword.type = 'text';
+                        toggleLoginPassword.innerHTML = '<i class="fas fa-eye-slash"></i>';
+                    } else {
+                        loginPassword.type = 'password';
+                        toggleLoginPassword.innerHTML = '<i class="fas fa-eye"></i>';
+                    }
+                });
+            }
+            
+            // Login form submission
+            const loginForm = document.getElementById('loginForm');
+            const formMessage = document.getElementById('formMessage');
+            
+            if (loginForm) {
+                loginForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const username = document.getElementById('username').value;
+                    const password = document.getElementById('password').value;
+                    
+                    // Simple validation
+                    if (!username || !password) {
+                        formMessage.className = 'form-message form-error';
+                        formMessage.textContent = 'Please enter both username and password';
+                        formMessage.hidden = false;
+                        return;
+                    }
+                    
+                    // Hardcoded admin credentials for demo
+                    if (username === 'admin' && password === 'admin123') {
+                        // Successful login
+                        document.getElementById('mainContent').style.display = 'none';
+                        loginModal.classList.add('hidden');
+                        
+                        // Initialize admin panel
+                        const adminPanel = new AdminPanel();
+                        adminPanel.elements.adminPanel.style.display = 'flex';
+                        
+                        formMessage.className = 'form-message hidden';
+                    } else {
+                        formMessage.className = 'form-message form-error';
+                        formMessage.textContent = 'Invalid username or password';
+                        formMessage.hidden = false;
+                    }
+                });
+            }
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
